@@ -14,7 +14,7 @@ Sound,player_missile,assets/snd/player_missile.wav
 Sound,shoot_bomb,assets/snd/shoot_bomb.wav
 Sound,start_game,assets/snd/start_game.wav
 Sound,zag_hiscore,assets/snd/zag_hiscore.wav
-Music,zag,assets/snd/zag.wav
+Music,zag,assets/snd/zag.ogg
 
 Pic,bg_lower_gradient,assets/img/bg_lower_gradient.png
 Sprites,bg_lower_gradient,1,25,25
@@ -314,7 +314,6 @@ Pic,bomb,assets/img/bomb.png
 Sprites,bomb,1,8,8
 Anim,bomb_anim,loop
 bomb_0 100
-bomb_0_f 100
 EndAnim
 
 Pic,bomb_target,assets/img/bomb_target.png

@@ -7,6 +7,9 @@
 #include "lib/sdl2w/L10n.h"
 #include "lib/sdl2w/Logger.h"
 #include <SDL2/SDL_timer.h>
+#ifdef __vita__
+#include <SDL2/SDL_image.h>
+#endif
 
 void runProgram(int argc, char** argv) {
   const int w = 640;
@@ -51,7 +54,19 @@ void runProgram(int argc, char** argv) {
     return true;
   };
 
-  auto _onInitialized = [&]() { game.start(); };
+  auto _onInitialized = [&]() {
+#ifdef __vita__
+    if (SDL_Surface* bezelSurf = IMG_Load("app0:assets/vita_bezel.png")) {
+      SDL_Texture* bezelTex = window.getDraw().createTexture(bezelSurf);
+      SDL_FreeSurface(bezelSurf);
+      if (bezelTex) {
+        store.storeTexture("__vita_bezel", bezelTex);
+        window.getDraw().setBezelTexture(bezelTex);
+      }
+    }
+#endif
+    game.start();
+  };
 
   auto _mainLoop = [&]() {
     d.setBackgroundColor({10, 10, 10});
@@ -71,12 +86,22 @@ void runProgram(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
+#ifdef __vita__
+  sdl2w::Logger::setLogToFile(true, "ux0:data/ZAG2000/output.log");
+#endif
   LOG(INFO) << "Start program" << LOG_ENDL;
-  sdl2w::Window::init();
-  srand(time(NULL));
+  try {
+    sdl2w::Window::init();
+    srand(time(NULL));
 
-  runProgram(argc, argv);
+    runProgram(argc, argv);
 
-  sdl2w::Window::unInit();
+    sdl2w::Window::unInit();
+  } catch (const std::string& e) {
+    LOG(ERROR) << e << LOG_ENDL;
+  } catch (const std::exception& e) {
+    LOG(ERROR) << e.what() << LOG_ENDL;
+  }
   LOG(INFO) << "End program" << LOG_ENDL;
+  return 0;
 }

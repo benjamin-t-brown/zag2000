@@ -1,11 +1,10 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "$0")"; pwd)"
-echo "SCRIPT_DIR: $SCRIPT_DIR"
-cd "$SCRIPT_DIR/../src"
-make clean
-make js
-cd "$SCRIPT_DIR/.."
-mkdir -p dist
-cp -rv web/* dist/
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$PROJECT_DIR"
+
+emcmake cmake -S . -B build/wasm
+cmake --build build/wasm -j"$(nproc)"
+ls -lh web/ZAG2000.*
