@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# --- Locate or fetch sdl2w (main branch) ---
+# --- Locate or fetch sdl2w (pinned: the last std-type main, before bmin) ---
 if(EXISTS "${CMAKE_SOURCE_DIR}/sdl2w/src/lib/Window.cpp")
   set(SDL2W_ROOT "${CMAKE_SOURCE_DIR}/sdl2w")
 else()
@@ -13,8 +13,8 @@ else()
   FetchContent_Declare(
     sdl2w_repo
     GIT_REPOSITORY https://github.com/benjamin-t-brown/sdl2w.git
-    GIT_TAG main
-    GIT_SHALLOW TRUE
+    GIT_TAG d75745d6a4af3e61c882e1d3f05fe189c2f1240f
+    GIT_SHALLOW FALSE
   )
   FetchContent_MakeAvailable(sdl2w_repo)
   set(SDL2W_ROOT "${sdl2w_repo_SOURCE_DIR}")
